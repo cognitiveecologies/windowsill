@@ -1,0 +1,264 @@
+/*
+ * The default pack — warm daylight through glass. Swappable asset packs are
+ * meant to redefine these variables and nothing else; every mechanic
+ * underneath stays identical.
+ */
+:root {
+  --ink: #382f24;
+  --ink-dim: #6b6152;
+  --ink-faint: #a89b87;
+
+  --ground: #f4ecd8;
+  --panel: #fbf6ea;
+  --panel-raised: #fffdf8;
+  --rule: #e2d5ba;
+
+  --wood: #a9784f;
+  --wood-dark: #7c5638;
+  --terracotta: #c1714a;
+  --terracotta-dark: #9a5936;
+
+  --green: #5c8a5a;
+  --green-dim: #3f6b4a;
+  --thirsty: #c99a4a;
+  --wilt: #b5654f;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(56, 47, 36, 0.06), 0 6px 16px rgba(56, 47, 36, 0.08);
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  background: var(--panel-raised);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 13px;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+button:hover:not(:disabled) { border-color: var(--terracotta); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+button.primary {
+  background: var(--terracotta);
+  border-color: var(--terracotta-dark);
+  color: #fff9f0;
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) { background: #ce7f56; }
+
+button.quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-faint);
+  padding: 4px 8px;
+}
+button.quiet:hover:not(:disabled) { color: var(--ink); border-color: var(--rule); }
+
+input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel-raised);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--terracotta); outline-offset: 1px; }
+
+label { font-size: 13px; color: var(--ink-dim); display: block; margin-bottom: 4px; }
+
+/* ---------------------------------------------------------------- *
+ * Shell
+ * ---------------------------------------------------------------- */
+
+.shell { max-width: 900px; margin: 0 auto; padding: 20px 20px 64px; }
+
+.masthead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+.masthead h1 { font-size: 26px; }
+.masthead .subtitle { font-family: var(--serif); font-style: italic; color: var(--ink-dim); font-size: 14px; }
+
+nav.tabs { display: flex; gap: 4px; margin: 14px 0 24px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+nav.tabs a {
+  padding: 8px 12px;
+  text-decoration: none;
+  color: var(--ink-dim);
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+}
+nav.tabs a.active { color: var(--ink); border-bottom-color: var(--terracotta); font-weight: 600; }
+
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+
+.empty-note { color: var(--ink-faint); font-style: italic; }
+
+/* ---------------------------------------------------------------- *
+ * Greenhouse shelves
+ * ---------------------------------------------------------------- */
+
+.shelf-section { margin-bottom: 30px; }
+
+.shelf-row { display: flex; gap: 24px; margin-bottom: 30px; }
+.shelf-row .shelf-section { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
+.shelf-header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.shelf-header h2 { font-size: 19px; }
+.shelf-caption { color: var(--ink-faint); font-size: 12.5px; }
+.shelf-blurb { margin: 2px 0 10px; color: var(--ink-dim); font-size: 13.5px; }
+
+.shelf { position: relative; padding: 4px 6px 20px; }
+.shelf-plank {
+  position: absolute;
+  left: -6px; right: -6px; bottom: 6px;
+  height: 14px;
+  background: linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
+  border-radius: 3px;
+  box-shadow: 0 3px 5px rgba(56, 47, 36, 0.18);
+}
+.shelf-pots {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding-bottom: 18px;
+}
+.shelf-empty { color: var(--ink-faint); font-style: italic; font-size: 13px; padding: 8px 0 18px; }
+
+.pot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.pot-clickable {
+  background: none;
+  border: none;
+  padding: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 0;
+}
+.pot-clickable:hover { background: rgba(193, 113, 74, 0.1); }
+.pot-dormant { opacity: 0.6; }
+.pot-name {
+  font-size: 11.5px;
+  color: var(--ink-dim);
+  max-width: 76px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+a.pot-name:hover { color: var(--terracotta-dark); text-decoration: underline; }
+
+/* ---------------------------------------------------------------- *
+ * Species lab (scratch route for tuning the art)
+ * ---------------------------------------------------------------- */
+
+.lab-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.lab-cell { text-align: center; }
+.lab-cell h3 { font-size: 13px; margin-bottom: 4px; }
+.lab-stage-row { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.lab-stage-label { font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ---------------------------------------------------------------- *
+ * Channel popover — logging has to take two seconds
+ * ---------------------------------------------------------------- */
+
+.popover-backdrop { position: fixed; inset: 0; background: rgba(56, 47, 36, 0.25); z-index: 20; }
+.channel-popover {
+  position: fixed;
+  z-index: 21;
+  background: var(--panel-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 320px;
+}
+.channel-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.channel-chip .glyph { font-size: 15px; }
+.channel-chip .pts { color: var(--ink-faint); font-size: 11px; }
+
+/* ---------------------------------------------------------------- *
+ * Watering list
+ * ---------------------------------------------------------------- */
+
+.watering-list { display: flex; flex-direction: column; gap: 10px; }
+.watering-card { display: flex; align-items: center; gap: 14px; padding: 12px; }
+.watering-card .info { flex: 1; }
+.watering-card .name { font-weight: 600; font-size: 15px; }
+.watering-card .prompt { color: var(--ink-dim); font-size: 13px; margin-top: 2px; }
+.watering-card .stage-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 20px; }
+.watering-card .stage-tag.thirsty { background: rgba(201, 154, 74, 0.18); color: #8a6320; }
+.watering-card .stage-tag.wilting { background: rgba(181, 101, 79, 0.18); color: var(--wilt); }
+
+/* ---------------------------------------------------------------- *
+ * Person page
+ * ---------------------------------------------------------------- */
+
+.person-header { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+.person-header .big-pot { flex-shrink: 0; }
+.person-stats { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0; }
+.stat { min-width: 90px; }
+.stat .label { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat .value { font-size: 20px; font-family: var(--serif); }
+
+.health-bar-track { height: 8px; border-radius: 6px; background: var(--rule); overflow: hidden; margin: 6px 0 2px; }
+.health-bar-fill { height: 100%; background: var(--green); border-radius: 6px; transition: width 0.4s ease; }
+.health-bar-fill.thirsty { background: var(--thirsty); }
+.health-bar-fill.wilting { background: var(--wilt); }
+
+.ledger { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.ledger-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
+.ledger-row.reversed { opacity: 0.5; text-decoration: line-through; }
+.ledger-row .glyph { font-size: 15px; }
+.ledger-row .date { color: var(--ink-faint); width: 78px; flex-shrink: 0; }
+.ledger-row .label { flex: 1; }
+.ledger-row .points { font-weight: 600; color: var(--green-dim); }
+
+/* ---------------------------------------------------------------- *
+ * Forms
+ * ---------------------------------------------------------------- */
+
+.field-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.field { flex: 1; min-width: 140px; }
+
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+@media (max-width: 480px) {
+  .shell { padding: 14px 12px 48px; }
+  .lab-grid { grid-template-columns: repeat(2, 1fr); }
+  .person-header { flex-direction: column; align-items: flex-start; }
+  /* Two half-width shelves are too cramped on a phone — stack them instead. */
+  .shelf-row { flex-direction: column; gap: 0; }
+  .shelf-row .shelf-section { margin-bottom: 30px; }
+}
